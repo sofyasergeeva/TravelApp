@@ -1,0 +1,26 @@
+<resources>
+    <dimen name="space_2">2dp</dimen>
+    <dimen name="space_4">4dp</dimen>
+    <dimen name="space_6">6dp</dimen>
+    <dimen name="space_8">8dp</dimen>
+    <dimen name="space_10">10dp</dimen>
+    <dimen name="space_12">12dp</dimen>
+    <dimen name="space_16">16dp</dimen>
+    <dimen name="space_20">20dp</dimen>
+    <dimen name="space_24">24dp</dimen>
+    <dimen name="travel_touch_target">48dp</dimen>
+    <dimen name="travel_bar_height">60dp</dimen>
+    <dimen name="travel_tab_height">53dp</dimen>
+    <dimen name="travel_button_height">52dp</dimen>
+    <dimen name="travel_content_max_width">560dp</dimen>
+    <dimen name="travel_icon_size">22dp</dimen>
+    <dimen name="travel_card_radius">14dp</dimen>
+    <dimen name="travel_control_radius">12dp</dimen>
+    <dimen name="travel_chip_radius">20dp</dimen>
+    <dimen name="travel_photo_small">111dp</dimen>
+    <dimen name="travel_photo_hero">190dp</dimen>
+    <dimen name="travel_photo_detail">218dp</dimen>
+    <dimen name="travel_workspace_width">640dp</dimen>
+    <dimen name="travel_book_size">152dp</dimen>
+    <dimen name="travel_card_thumb">64dp</dimen>
+</resources>

@@ -1,0 +1,27 @@
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/travel_paper">
+
+    <LinearLayout android:id="@+id/app_bar" android:layout_width="0dp" android:layout_height="wrap_content" android:minHeight="@dimen/travel_bar_height"
+        android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="@dimen/space_20" android:paddingEnd="@dimen/space_12"
+        app:layout_constraintWidth_max="@dimen/travel_content_max_width"
+        app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent">
+        <androidx.appcompat.widget.AppCompatImageButton android:id="@+id/navigate_up" style="@style/Widget.TravelApp.IconButton"
+            android:contentDescription="@string/back" android:visibility="gone" app:srcCompat="@drawable/ic_travel_back" />
+        <TextView android:id="@+id/app_bar_title" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:includeFontPadding="false" android:text="@string/app_name" android:textAppearance="@style/TextAppearance.TravelApp.Section" />
+    </LinearLayout>
+
+    <FrameLayout android:id="@+id/screens" android:layout_width="0dp" android:layout_height="0dp"
+        app:layout_constraintWidth_max="@dimen/travel_content_max_width"
+        app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/app_bar" app:layout_constraintBottom_toTopOf="@id/bottom_bar">
+        <include android:id="@+id/screen_explore" layout="@layout/screen_explore" />
+        <include android:id="@+id/screen_trips" layout="@layout/screen_trips" android:visibility="gone" />
+        <include android:id="@+id/screen_profile" layout="@layout/screen_profile" android:visibility="gone" />
+        <include android:id="@+id/screen_destination" layout="@layout/screen_destination" android:visibility="gone" />
+    </FrameLayout>
+
+    <include android:id="@+id/bottom_bar" layout="@layout/travel_bottom_bar" android:layout_width="0dp" android:layout_height="wrap_content"
+        app:layout_constraintWidth_max="@dimen/travel_content_max_width" app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" app:layout_constraintBottom_toBottomOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

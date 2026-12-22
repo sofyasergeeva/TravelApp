@@ -1,0 +1,5 @@
+<TextView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="@dimen/travel_touch_target"
+    android:gravity="center_vertical" android:paddingStart="@dimen/space_12" android:paddingEnd="@dimen/space_12"
+    android:textAppearance="@style/TextAppearance.TravelApp.Body" android:drawablePadding="@dimen/space_8"
+    android:drawableEnd="@drawable/ic_travel_next" />

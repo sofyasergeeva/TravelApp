@@ -1,0 +1,10 @@
+{
+  "indexes": [],
+  "fieldOverrides": [
+    {
+      "collectionGroup": "photos",
+      "fieldPath": "image",
+      "indexes": []
+    }
+  ]
+}

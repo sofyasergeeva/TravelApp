@@ -1,0 +1,11 @@
+<resources>
+    <string name="profile_show_email">Показать почту</string>
+    <string name="profile_hide_email">Скрыть почту</string>
+    <string name="profile_settings">Настройки</string>
+    <string name="profile_favorites">Избранное</string>
+    <string name="profile_open_passport">Открыть паспорт</string>
+    <string name="profile_lookup">Найти путешественника</string>
+    <string name="journal_profile_stats">Поездки %1$d · Города %2$d · Места %3$d</string>
+    <string name="journal_passport_short">Паспорт</string>
+    <string name="journal_cancel">Отмена</string>
+</resources>

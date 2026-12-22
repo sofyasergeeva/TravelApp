@@ -1,0 +1,11 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="wrap_content" android:layout_height="wrap_content"
+    android:background="@drawable/travel_nav_background" android:clickable="true" android:focusable="true"
+    android:gravity="center" android:minHeight="@dimen/travel_tab_height" android:orientation="vertical"
+    android:padding="@dimen/space_4">
+    <androidx.appcompat.widget.AppCompatImageView android:id="@+id/nav_icon" android:layout_width="@dimen/travel_icon_size"
+        android:layout_height="@dimen/travel_icon_size" android:duplicateParentState="true" android:importantForAccessibility="no" app:tint="@color/travel_nav_tint" />
+    <TextView android:id="@+id/nav_label" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_2" android:duplicateParentState="true" android:gravity="center"
+        android:importantForAccessibility="no" android:includeFontPadding="false" android:textAppearance="@style/TextAppearance.TravelApp.Small"
+        android:textColor="@color/travel_nav_tint" />
+</LinearLayout>

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "999771948574",
+    "project_id": "travelapp-sofya",
+    "storage_bucket": "travelapp-sofya.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:999771948574:android:ab202bf9755f7a3e8f500f",
+        "android_client_info": {
+          "package_name": "com.example.travelapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAMUSkkkTvvzEZf90-vdWJ76Xtk6R4u_sU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,7 @@
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/travel_ripple">
+    <item><selector>
+        <item android:state_selected="true"><shape><solid android:color="@color/travel_sage" /><corners android:radius="@dimen/travel_control_radius" /></shape></item>
+        <item><shape><solid android:color="@android:color/transparent" /><corners android:radius="@dimen/travel_control_radius" /></shape></item>
+    </selector></item>
+    <item android:id="@android:id/mask"><shape><solid android:color="@android:color/white" /><corners android:radius="@dimen/travel_control_radius" /></shape></item>
+</ripple>

@@ -1,0 +1,18 @@
+<resources>
+    <color name="travel_paper">#F8F7F1</color>
+    <color name="travel_surface">#FFFFFF</color>
+    <color name="travel_ink">#18271F</color>
+    <color name="travel_muted">#526158</color>
+    <color name="travel_brand">#214B38</color>
+    <color name="travel_brand_dark">#153B2B</color>
+    <color name="travel_sage">#E3EBDB</color>
+    <color name="travel_control_outline">#7B877E</color>
+    <color name="travel_line">#D5DDD0</color>
+    <color name="travel_soft">#EEF1E7</color>
+    <color name="travel_error">#9C322C</color>
+    <color name="travel_ripple">#26214B38</color>
+    <color name="travel_eucalyptus">#D8E6DA</color>
+    <color name="travel_porcelain">#F1F4EE</color>
+    <color name="travel_book_ink">#F5F0DC</color>
+    <color name="travel_book_paper">#F7F1DE</color>
+</resources>

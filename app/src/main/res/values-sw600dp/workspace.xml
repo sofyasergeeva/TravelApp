@@ -1,0 +1,4 @@
+<resources>
+    <dimen name="travel_workspace_width">720dp</dimen>
+    <dimen name="travel_book_size">192dp</dimen>
+</resources>

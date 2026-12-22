@@ -1,0 +1,4 @@
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true" android:color="@color/travel_brand_dark" />
+    <item android:color="@color/travel_muted" />
+</selector>

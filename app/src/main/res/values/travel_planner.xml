@@ -1,0 +1,20 @@
+<resources>
+    <string name="pack_documents">Документы, билеты и подтверждения</string>
+    <string name="pack_phone">Телефон, зарядка и пауэрбанк</string>
+    <string name="pack_medicine">Личные лекарства и аптечка</string>
+    <string name="pack_warm">Тёплый слой одежды</string>
+    <string name="pack_beach">Купальник и солнцезащитное средство</string>
+    <string name="pack_boots">Треккинговая обувь и дождевик</string>
+    <string name="pack_water">Бутылка воды и перекус</string>
+    <string name="pack_shoes">Удобная обувь для прогулок</string>
+    <string name="pack_clothes">Сменная одежда и средства гигиены</string>
+    <string name="pack_children">Документы, вещи и перекус для детей</string>
+    <string name="pack_group">Сверить время и место встречи</string>
+    <string name="trip_add">Новая поездка</string>
+    <string name="trip_guest">Войдите, чтобы сохранить поездки и открыть их на другом устройстве.</string>
+    <string name="trip_load_error">Не удалось загрузить поездки. Попробуйте ещё раз.</string>
+    <string name="trip_no_cache">На устройстве пока нет загруженных поездок. Подключитесь к интернету.</string>
+    <string name="trip_plan_catalog">Добавить в поездку</string>
+    <string name="trip_create_catalog">Запланировать поездку</string>
+    <string name="passport_title">Паспорт путешественника</string>
+</resources>

@@ -1,0 +1,18 @@
+<resources>
+    <style name="Theme.TravelApp" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/travel_brand</item>
+        <item name="colorOnPrimary">@color/travel_surface</item>
+        <item name="colorPrimaryContainer">@color/travel_sage</item>
+        <item name="colorOnPrimaryContainer">@color/travel_brand_dark</item>
+        <item name="colorSecondaryContainer">@color/travel_sage</item>
+        <item name="colorOnSecondaryContainer">@color/travel_brand_dark</item>
+        <item name="colorSurface">@color/travel_paper</item>
+        <item name="colorOnSurface">@color/travel_ink</item>
+        <item name="colorOnSurfaceVariant">@color/travel_muted</item>
+        <item name="colorOutline">@color/travel_line</item>
+        <item name="colorError">@color/travel_error</item>
+        <item name="android:windowBackground">@color/travel_paper</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

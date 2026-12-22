@@ -1,0 +1,126 @@
+<resources>
+    <style name="TextAppearance.TravelApp" parent="TextAppearance.Material3.BodyMedium">
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textColor">@color/travel_ink</item>
+    </style>
+    <style name="TextAppearance.TravelApp.Title">
+        <item name="android:textSize">27sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textFontWeight">700</item>
+        <item name="android:letterSpacing">-0.0296</item>
+    </style>
+    <style name="TextAppearance.TravelApp.Display" parent="TextAppearance.TravelApp.Title">
+        <item name="android:textSize">34sp</item>
+        <item name="android:letterSpacing">-0.0235</item>
+    </style>
+    <style name="TextAppearance.TravelApp.DetailTitle" parent="TextAppearance.TravelApp.Title">
+        <item name="android:textSize">27sp</item>
+        <item name="lineHeight">34sp</item>
+    </style>
+    <style name="TextAppearance.TravelApp.Section">
+        <item name="android:textSize">19sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textFontWeight">600</item>
+    </style>
+    <style name="TextAppearance.TravelApp.Card" parent="TextAppearance.TravelApp.Section">
+        <item name="android:textSize">16sp</item>
+        <item name="lineHeight">22sp</item>
+    </style>
+    <style name="TextAppearance.TravelApp.Body">
+        <item name="android:textSize">15sp</item>
+        <item name="lineHeight">21sp</item>
+        <item name="android:textColor">@color/travel_muted</item>
+    </style>
+    <style name="TextAppearance.TravelApp.Meta" parent="TextAppearance.TravelApp.Body">
+        <item name="android:textSize">13sp</item>
+        <item name="lineHeight">18sp</item>
+    </style>
+    <style name="TextAppearance.TravelApp.Label" parent="TextAppearance.TravelApp.Section">
+        <item name="android:textSize">14sp</item>
+    </style>
+    <style name="TextAppearance.TravelApp.Small" parent="TextAppearance.TravelApp.Label">
+        <item name="android:textSize">11sp</item>
+    </style>
+    <style name="Widget.TravelApp.Button" parent="Widget.Material3.Button">
+        <item name="android:backgroundTint">@color/travel_brand</item>
+        <item name="android:textColor">@color/travel_surface</item>
+        <item name="android:textAppearance">@style/TextAppearance.TravelApp.Label</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">@dimen/travel_button_height</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="cornerRadius">@dimen/travel_control_radius</item>
+    </style>
+    <style name="Widget.TravelApp.IconButton" parent="Widget.AppCompat.ImageButton">
+        <item name="android:layout_width">@dimen/travel_touch_target</item>
+        <item name="android:layout_height">@dimen/travel_touch_target</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:scaleType">center</item>
+        <item name="tint">@color/travel_brand</item>
+    </style>
+    <style name="Widget.TravelApp.ChipLabel" parent="Widget.AppCompat.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.TravelApp.Label</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">@dimen/travel_touch_target</item>
+        <item name="android:paddingStart">@dimen/space_12</item>
+        <item name="android:paddingEnd">@dimen/space_12</item>
+        <item name="android:paddingTop">@dimen/space_10</item>
+        <item name="android:paddingBottom">@dimen/space_10</item>
+        <item name="android:background">@drawable/travel_chip</item>
+    </style>
+    <style name="Widget.TravelApp.Tag" parent="Widget.AppCompat.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.TravelApp.Small</item>
+        <item name="android:textColor">@color/travel_brand_dark</item>
+        <item name="android:paddingStart">@dimen/space_8</item>
+        <item name="android:paddingEnd">@dimen/space_8</item>
+        <item name="android:paddingTop">@dimen/space_4</item>
+        <item name="android:paddingBottom">@dimen/space_4</item>
+        <item name="android:background">@drawable/travel_tag</item>
+    </style>
+    <style name="TextAppearance.TravelApp.ActivityTitle" parent="TextAppearance.TravelApp.Title">
+        <item name="android:textSize">30sp</item>
+        <item name="lineHeight">36sp</item>
+    </style>
+    <style name="TextAppearance.TravelApp.Number" parent="TextAppearance.TravelApp.Title">
+        <item name="android:textSize">24sp</item>
+        <item name="lineHeight">30sp</item>
+        <item name="android:textColor">@color/travel_brand</item>
+    </style>
+    <style name="TextAppearance.TravelApp.FormLabel" parent="TextAppearance.TravelApp.Label">
+        <item name="android:textSize">15sp</item>
+        <item name="lineHeight">21sp</item>
+    </style>
+    <style name="Widget.TravelApp.TonalButton" parent="Widget.TravelApp.Button">
+        <item name="android:backgroundTint">@color/travel_eucalyptus</item>
+        <item name="android:textColor">@color/travel_brand_dark</item>
+    </style>
+    <style name="Widget.TravelApp.RowButton" parent="Widget.TravelApp.TonalButton">
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:paddingStart">@dimen/space_16</item>
+        <item name="android:paddingEnd">@dimen/space_16</item>
+        <item name="iconPadding">@dimen/space_12</item>
+        <item name="iconTint">@color/travel_brand</item>
+    </style>
+    <style name="Widget.TravelApp.QuietButton" parent="Widget.TravelApp.TextButton">
+        <item name="android:minHeight">@dimen/travel_touch_target</item>
+        <item name="android:minWidth">0dp</item>
+    </style>
+    <style name="ThemeOverlay.TravelApp.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurface">@color/travel_surface</item>
+        <item name="alertDialogStyle">@style/MaterialAlertDialog.TravelApp</item>
+        <item name="materialAlertDialogTitleTextStyle">@style/MaterialAlertDialog.TravelApp.Title</item>
+    </style>
+    <style name="MaterialAlertDialog.TravelApp" parent="MaterialAlertDialog.Material3">
+        <item name="shapeAppearance">@style/ShapeAppearance.TravelApp.Dialog</item>
+        <item name="shapeAppearanceOverlay">@null</item>
+    </style>
+    <style name="ShapeAppearance.TravelApp.Dialog" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerSize">@dimen/travel_card_radius</item>
+    </style>
+    <style name="MaterialAlertDialog.TravelApp.Title" parent="MaterialAlertDialog.Material3.Title.Text">
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textColor">@color/travel_ink</item>
+    </style>
+</resources>

@@ -1,0 +1,99 @@
+<resources>
+    <string name="auth_account">Аккаунт</string>
+    <string name="auth_login">Войти</string>
+    <string name="auth_login_title">Войти в аккаунт</string>
+    <string name="auth_register">Зарегистрироваться</string>
+    <string name="auth_register_title">Создать аккаунт</string>
+    <string name="auth_have_account">Уже есть аккаунт</string>
+    <string name="auth_reset">Забыли пароль?</string>
+    <string name="auth_reset_title">Восстановить пароль</string>
+    <string name="auth_reset_hint">Отправим ссылку для смены пароля.</string>
+    <string name="auth_send_link">Отправить ссылку</string>
+    <string name="auth_back_login">Вернуться ко входу</string>
+    <string name="auth_email_label">Электронная почта</string>
+    <string name="auth_email_hint">name@example.com</string>
+    <string name="auth_password_label">Пароль</string>
+    <string name="auth_password_hint">Введите пароль</string>
+    <string name="auth_repeat_password">Повторите пароль</string>
+    <string name="auth_password_mismatch">Пароли не совпадают. Повторите пароль.</string>
+    <string name="auth_password_length">Не менее 8 символов</string>
+    <string name="auth_handle_label">Публичный логин</string>
+    <string name="auth_handle_hint">Например, alina_road</string>
+    <string name="auth_handle_title">Выберите @логин</string>
+    <string name="auth_handle_info">По нему знакомые смогут найти опубликованный паспорт.</string>
+    <string name="auth_handle_format">От 3 до 24 символов: латиница, цифры и подчёркивание.</string>
+    <string name="auth_handle_social">Сохранить логин</string>
+    <string name="auth_check_mail">Проверьте почту</string>
+    <string name="auth_verify_info">Откройте ссылку из письма на %1$s, затем вернитесь в TravelApp.</string>
+    <string name="auth_reset_sent">Если для этой почты есть аккаунт, на неё придёт ссылка для смены пароля.</string>
+    <string name="auth_verify_check">Я подтвердил почту</string>
+    <string name="auth_verify_resend">Отправить письмо ещё раз</string>
+    <string name="auth_verify_sent">Письмо отправлено. Проверьте входящие и папку «Спам».</string>
+    <string name="auth_verify_wait">Почта ещё не подтверждена. Откройте ссылку из письма.</string>
+    <string name="auth_verify_later">Подтвердить позже</string>
+    <string name="auth_offline">Нет подключения. Проверьте интернет и попробуйте ещё раз.</string>
+    <string name="auth_invalid_email">Введите корректный адрес почты.</string>
+    <string name="auth_empty_password">Введите пароль.</string>
+    <string name="auth_bad_credentials">Проверьте почту и пароль.</string>
+    <string name="auth_email_in_use">Не удалось зарегистрироваться. Попробуйте войти или восстановить пароль.</string>
+    <string name="auth_rate_limited">Слишком много попыток. Попробуйте немного позже.</string>
+    <string name="auth_weak_password">Выберите более надёжный пароль.</string>
+    <string name="auth_failed">Не удалось выполнить действие. Попробуйте ещё раз.</string>
+    <string name="auth_handle_unavailable">Этот логин недоступен. Выберите другой.</string>
+    <string name="profile_my_title">Мой профиль</string>
+    <string name="profile_handle">@%1$s</string>
+    <string name="profile_account_label">Аккаунт</string>
+    <string name="profile_mail_verified">Почта подтверждена</string>
+    <string name="profile_mail_unverified">Почта не подтверждена</string>
+    <string name="profile_verify">Подтвердить почту</string>
+    <string name="profile_setup">Выбрать логин</string>
+    <string name="profile_sign_out">Выйти из аккаунта</string>
+    <string name="profile_sign_out_title">Выйти из аккаунта?</string>
+    <string name="profile_sign_out_message">Синхронизированные данные восстановятся при следующем входе.</string>
+    <string name="profile_sign_out_action">Выйти</string>
+    <string name="profile_stay">Остаться</string>
+    <string name="profile_wait">Загружаем профиль</string>
+    <string name="profile_load_error">Не удалось загрузить профиль. Попробуйте ещё раз.</string>
+    <string name="profile_retry">Повторить</string>
+    <string name="profile_sign_out_error">Не удалось завершить выход. Попробуйте ещё раз.</string>
+    <string name="auth_loading">Подождите</string>
+
+    <style name="Widget.TravelApp.TextButton" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textAppearance">@style/TextAppearance.TravelApp.Label</item>
+        <item name="android:textColor">@color/travel_brand</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">@dimen/travel_touch_target</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+    <style name="Widget.TravelApp.Input" parent="Widget.AppCompat.EditText">
+        <item name="android:background">@drawable/travel_input</item>
+        <item name="android:textAppearance">@style/TextAppearance.TravelApp.Body</item>
+        <item name="android:textColor">@color/travel_ink</item>
+        <item name="android:textColorHint">@color/travel_muted</item>
+        <item name="android:minHeight">@dimen/travel_button_height</item>
+        <item name="android:paddingStart">@dimen/space_12</item>
+        <item name="android:paddingEnd">@dimen/space_12</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:gravity">start|center_vertical</item>
+    </style>
+
+    <style name="Widget.TravelApp.PasswordInput" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/space_6</item>
+        <item name="android:saveEnabled">false</item>
+        <item name="boxBackgroundMode">none</item>
+        <item name="endIconMode">password_toggle</item>
+        <item name="endIconTint">@color/travel_muted</item>
+        <item name="hintEnabled">false</item>
+    </style>
+    <style name="Widget.TravelApp.PasswordField" parent="Widget.TravelApp.Input">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:imeOptions">actionDone</item>
+        <item name="android:inputType">textPassword</item>
+        <item name="android:maxLength">128</item>
+        <item name="android:saveEnabled">false</item>
+    </style>
+</resources>

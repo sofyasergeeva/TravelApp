@@ -1,0 +1,213 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // users/{uid}: immutable handle, pace and interest tags.
+    // favorites and trips (notes, budget in kopecks, optional catalog ID and GeoPoint)
+    // and their stops, checklist and expenses are private to the UID in their path.
+    // handles/{handle}: server-checked reservation; never readable by clients.
+    // passports/{handle}: explicitly published catalog IDs, without private trip data.
+    function owner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function fields(data, keys) {
+      return data.keys().hasAll(keys) && data.keys().hasOnly(keys);
+    }
+    function title(value, limit) {
+      return value is string && value.size() > 0 && value.size() <= limit;
+    }
+    function handle(value) {
+      return value is string && value.matches('^[a-z0-9_]{3,24}$');
+    }
+    function catalogId(value) {
+      return value is string && value.matches('^[a-z0-9][a-z0-9_-]{0,47}$');
+    }
+    function profile(data) {
+      return fields(data, ['handle', 'pace', 'interests']) && handle(data.handle)
+        && data.pace in ['any', 'relaxed', 'balanced', 'active']
+        && data.interests is list && data.interests.size() <= 5
+        && data.interests.hasOnly(['sea', 'mountains', 'food', 'culture', 'hiking']);
+    }
+    function reservation(data) {
+      return fields(data, ['uid']) && owner(data.uid);
+    }
+    function trip(data) {
+      return data.keys().hasAll(['destination', 'startDate', 'endDate', 'party', 'withChildren', 'completed'])
+        && data.keys().hasOnly(['destination', 'startDate', 'endDate', 'party', 'withChildren', 'completed',
+          'destinationId', 'style', 'point', 'note', 'budget', 'deleted'])
+        && (!('destinationId' in data) || data.destinationId == null || catalogId(data.destinationId))
+        && (!('style' in data) || data.style in ['city', 'beach', 'hiking'])
+        && (!('point' in data) || data.point == null || data.point is latlng)
+        && (!('note' in data) || (data.note is string && data.note.size() <= 1500))
+        && (!('budget' in data) || money(data.budget))
+        && title(data.destination, 100)
+        && data.startDate is timestamp && data.endDate is timestamp
+        && data.startDate <= data.endDate && data.endDate - data.startDate <= duration.value(365, 'd')
+        && data.party in ['solo', 'couple', 'family', 'friends']
+        && (!('deleted' in data) || data.deleted is bool)
+        && data.withChildren is bool && data.completed is bool;
+    }
+    function stop(data) {
+      return data.keys().hasAll(['placeId', 'title', 'day', 'position', 'visited'])
+        && data.keys().hasOnly(['placeId', 'title', 'day', 'position', 'visited', 'note', 'environment', 'point', 'address', 'spent', 'photoSlot', 'planned', 'date'])
+        && (!('point' in data) || data.point == null || data.point is latlng)
+        && (!('note' in data) || (data.note is string && data.note.size() <= 1500))
+        && (!('address' in data) || (data.address is string && data.address.size() <= 250))
+        && (!('spent' in data) || money(data.spent))
+        && (!('planned' in data) || data.planned is bool)
+        && (data.get('date', null) == null || dateId(data.date))
+        && (data.get('photoSlot', null) == null || slotId(data.photoSlot))
+        && (!('environment' in data) || data.environment in ['indoor', 'outdoor', 'unknown'])
+        && (data.placeId == null || catalogId(data.placeId)) && title(data.title, 120)
+        && (data.day == null || (data.day is int && data.day >= 1 && data.day <= 366))
+        && data.position is int && data.position >= 0 && data.visited is bool;
+    }
+    function money(value) {
+      return value is int && value >= 0 && value <= 100000000000;
+    }
+    function expense(data) {
+      return fields(data, ['title', 'amount', 'date']) && title(data.title, 120)
+        && money(data.amount) && data.amount > 0 && data.date is timestamp;
+    }
+    function checklistItem(data) {
+      return fields(data, ['title', 'done']) && title(data.title, 150) && data.done is bool;
+    }
+    function favorite(data, destinationId) {
+      return data.keys().hasOnly(['addedAt', 'parentId', 'parentTitle', 'label'])
+        && data.addedAt is timestamp && catalogId(destinationId)
+        && (!('label' in data) || title(data.label, 130))
+        && (!('parentId' in data) || (catalogId(data.parentId) && destinationId != data.parentId
+            && title(data.parentTitle, 130)))
+        && (!('parentTitle' in data) || 'parentId' in data);
+    }
+    function dateId(value) {
+      return value is string && value.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+    function slotId(value) {
+      return value is string && value.matches('^(0|[1-9]|1[0-9]|2[0-3])$');
+    }
+    function daySummary(data) {
+      return fields(data, ['steps', 'extra', 'note'])
+        && (data.steps == null || (data.steps is int && data.steps >= 0 && data.steps <= 200000))
+        && (data.extra == null || money(data.extra))
+        && data.note is string && data.note.size() <= 1500;
+    }
+    function photo(data) {
+      return fields(data, ['stopId', 'image']) && title(data.stopId, 120)
+        && data.stopId.matches('^[a-zA-Z0-9_-]+$') && data.image is bytes
+        && data.image.size() > 0 && data.image.size() <= 204800;
+    }
+    function notice(data) {
+      return fields(data, ['before', 'evening', 'minute']) && data.before is bool
+        && data.evening is bool && data.minute is int && data.minute >= 0 && data.minute < 1440;
+    }
+    function validIds(ids) {
+      return ids is list && ids.size() <= 16
+        && (ids.size() <= 0 || catalogId(ids[0]))
+        && (ids.size() <= 1 || catalogId(ids[1]))
+        && (ids.size() <= 2 || catalogId(ids[2]))
+        && (ids.size() <= 3 || catalogId(ids[3]))
+        && (ids.size() <= 4 || catalogId(ids[4]))
+        && (ids.size() <= 5 || catalogId(ids[5]))
+        && (ids.size() <= 6 || catalogId(ids[6]))
+        && (ids.size() <= 7 || catalogId(ids[7]))
+        && (ids.size() <= 8 || catalogId(ids[8]))
+        && (ids.size() <= 9 || catalogId(ids[9]))
+        && (ids.size() <= 10 || catalogId(ids[10]))
+        && (ids.size() <= 11 || catalogId(ids[11]))
+        && (ids.size() <= 12 || catalogId(ids[12]))
+        && (ids.size() <= 13 || catalogId(ids[13]))
+        && (ids.size() <= 14 || catalogId(ids[14]))
+        && (ids.size() <= 15 || catalogId(ids[15]));
+    }
+    function passport(data) {
+      return fields(data, ['destinationIds', 'placeIds'])
+        && validIds(data.destinationIds) && validIds(data.placeIds);
+    }
+    function mayPublish(value) {
+      return request.auth != null && request.auth.token.email_verified == true
+        && get(/databases/$(database)/documents/handles/$(value)).data.uid == request.auth.uid
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.handle == value;
+    }
+
+    match /users/{uid} {
+      allow get: if owner(uid);
+      allow create: if owner(uid) && profile(request.resource.data)
+        && getAfter(/databases/$(database)/documents/handles/$(request.resource.data.handle)).data.uid == uid;
+      allow update: if owner(uid) && profile(request.resource.data)
+        && request.resource.data.handle == resource.data.handle;
+
+      match /favorites/{destinationId} {
+        allow read, delete: if owner(uid);
+        allow create, update: if owner(uid) && favorite(request.resource.data, destinationId);
+      }
+      match /settings/notifications {
+        allow get: if owner(uid);
+        allow create, update: if owner(uid) && notice(request.resource.data);
+      }
+      match /trips/{tripId} {
+        allow read: if owner(uid);
+        allow create, update: if owner(uid) && trip(request.resource.data);
+        // Keep the parent document until child records can be removed explicitly.
+        function tripExists() {
+          return existsAfter(/databases/$(database)/documents/users/$(uid)/trips/$(tripId));
+        }
+        function photoMatches(stopId, data) {
+          let slot = data.get('photoSlot', null);
+          return slot == null || getAfter(/databases/$(database)/documents/users/$(uid)/trips/$(tripId)/photos/$(slot)).data.stopId == stopId;
+        }
+        function oldPhotoCleared(data, slot) {
+          return slot == null || slot == data.get('photoSlot', null)
+            || !existsAfter(/databases/$(database)/documents/users/$(uid)/trips/$(tripId)/photos/$(slot));
+        }
+        match /stops/{stopId} {
+          allow read: if owner(uid);
+          allow create: if owner(uid) && stop(request.resource.data) && tripExists()
+            && photoMatches(stopId, request.resource.data);
+          allow update: if owner(uid) && stop(request.resource.data) && tripExists()
+            && photoMatches(stopId, request.resource.data)
+            && oldPhotoCleared(request.resource.data, resource.data.get('photoSlot', null));
+          allow delete: if owner(uid) && oldPhotoCleared({}, resource.data.get('photoSlot', null));
+        }
+        match /days/{dayId} {
+          allow read: if owner(uid);
+          allow create, update: if owner(uid) && dateId(dayId) && daySummary(request.resource.data) && tripExists();
+        }
+        match /photos/{slot} {
+          function stopPath(stopId) {
+            return /databases/$(database)/documents/users/$(uid)/trips/$(tripId)/stops/$(stopId);
+          }
+          function attached(data) {
+            let stop = getAfter(stopPath(data.stopId)).data;
+            return stop.photoSlot == slot && stop.visited == true;
+          }
+          allow get: if owner(uid);
+          allow create: if owner(uid) && slotId(slot) && photo(request.resource.data) && attached(request.resource.data);
+          allow update: if owner(uid) && slotId(slot) && photo(request.resource.data) && attached(request.resource.data)
+            && request.resource.data.stopId == resource.data.stopId;
+          allow delete: if owner(uid) && (!existsAfter(stopPath(resource.data.stopId))
+            || getAfter(stopPath(resource.data.stopId)).data.get('photoSlot', null) != slot);
+        }
+        match /expenses/{expenseId} {
+          allow read, delete: if owner(uid);
+          allow create, update: if owner(uid) && expense(request.resource.data)
+            && existsAfter(/databases/$(database)/documents/users/$(uid)/trips/$(tripId));
+        }
+        match /checklist/{itemId} {
+          allow read, delete: if owner(uid);
+          allow create, update: if owner(uid) && checklistItem(request.resource.data)
+            && existsAfter(/databases/$(database)/documents/users/$(uid)/trips/$(tripId));
+        }
+      }
+    }
+    match /handles/{value} {
+      allow create: if handle(value) && reservation(request.resource.data)
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.handle == value;
+    }
+    match /passports/{value} {
+      allow get: if request.auth != null && handle(value);
+      allow create, update: if handle(value) && mayPublish(value) && passport(request.resource.data);
+      allow delete: if request.auth != null
+        && get(/databases/$(database)/documents/handles/$(value)).data.uid == request.auth.uid;
+    }
+  }
+}

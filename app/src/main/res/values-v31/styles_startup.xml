@@ -1,0 +1,4 @@
+<resources><style name="Theme.TravelApp.Startup" parent="Theme.TravelApp">
+    <item name="android:windowSplashScreenBackground">@color/travel_brand</item>
+    <item name="android:windowSplashScreenAnimatedIcon">@drawable/travel_launcher_legacy</item>
+</style></resources>
